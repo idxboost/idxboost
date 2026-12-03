@@ -2833,7 +2833,6 @@ if (!function_exists('flex_idx_contact_form_sc')) {
 
         wp_localize_script('idxboost-contact', 'flex_idx_contact', array(
             'ajaxUrl' => admin_url('admin-ajax.php'),
-            'ajaxUrlContact' => FLEX_IDX_URI . '/inc/request-contact.php',
             'siteUrl' => site_url(),
             'idxboost_uri' => FLEX_IDX_URI
         ));

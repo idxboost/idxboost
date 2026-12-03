@@ -837,158 +837,6 @@ if (!function_exists('ib_register_quizz_save_fn')) {
     }
 }
 
-if (!function_exists('ib_schools_info_xhr_fn')) {
-    function ib_schools_info_xhr_fn()
-    {
-        $lat = isset($_POST["lat"]) ? $_POST["lat"] : null;
-        $lng = isset($_POST["lng"]) ? $_POST["lng"] : null;
-        $distance = isset($_POST["distance"]) ? $_POST["distance"] : null;
-        $params = [
-                "parameter" => [
-                        "range_la_lo" => [
-                                "lat" => $lat,
-                                "long" => $lng,
-                                "distance" => $distance
-                        ]
-                ]
-        ];
-        $output = idxboost_remote_request(IDX_BOOTS_NICHE, array(
-                'timeout' => IDXBOOST_HTTP_TIMEOUT,
-                'body'    => $params,
-        ));
-        $response = json_decode($output, true);
-        ob_start();
-        if (is_array($response)) {
-            ?>
-
-            <!-- starts schools information -->
-
-            <div class="list-details clidxboost-schools-container" id="clidxboost-schools-container">
-                <div class="list-amenities show school-list">
-                    <h3 class="school-title"><?php echo __("Schools for", IDXBOOST_DOMAIN_THEME_LANG); ?>
-                        {{address_short}}, <span>{{address_large}}</span>
-                    </h3>
-                    <div class="clidxboost-niche-tab-filters">
-                        <div class="clidxboost-niche-tab">
-                            <button class="active" data-filter="all">
-                                <span><?php echo __("All Schools", IDXBOOST_DOMAIN_THEME_LANG); ?></span></button>
-                        </div>
-                        <div class="clidxboost-niche-tab">
-                            <button data-filter="elementary">
-                                <span><?php echo __("Elementary", IDXBOOST_DOMAIN_THEME_LANG); ?></span></button>
-                        </div>
-                        <div class="clidxboost-niche-tab">
-                            <button data-filter="middle">
-                                <span><?php echo __("Middle", IDXBOOST_DOMAIN_THEME_LANG); ?></span></button>
-                        </div>
-                        <div class="clidxboost-niche-tab">
-                            <button data-filter="high">
-                                <span><?php echo __("High", IDXBOOST_DOMAIN_THEME_LANG); ?></span></button>
-                        </div>
-                    </div>
-                    <div class="clidxboost-header-niche">
-                        <div class="clidxboost-header-th"><?php echo __("School", IDXBOOST_DOMAIN_THEME_LANG); ?> </div>
-                        <div class="clidxboost-header-th"><?php echo __("Rating", IDXBOOST_DOMAIN_THEME_LANG); ?> </div>
-                        <div class="clidxboost-header-th"><?php echo __("Grades", IDXBOOST_DOMAIN_THEME_LANG); ?> </div>
-                        <div class="clidxboost-header-th"><?php echo __("Safety", IDXBOOST_DOMAIN_THEME_LANG); ?> </div>
-                        <div class="clidxboost-header-th"><?php echo __("Distance", IDXBOOST_DOMAIN_THEME_LANG); ?> </div>
-                        <div class="clidxboost-header-th"><?php echo __("Type", IDXBOOST_DOMAIN_THEME_LANG); ?></div>
-                    </div>
-                    <div class="clidxboost-body-niche">
-                        <?php
-                        $textAcade = '';
-                        $textBest = '';
-                        if ($response['success']) {
-                            foreach ($response['data'] as $keygeom => $valuegeome) {
-                                if (empty($valuegeome['grade_best_school'])) {
-                                    $textBest = 'overall-not-graded.png';
-                                } else {
-                                    $textBest = strtolower($valuegeome['grade_best_school']);
-                                    $textBest = str_replace("-", "-minus", $textBest);
-                                    $textBest = 'overall-' . str_replace("+", "-plus", $textBest) . '.png';
-                                }
-
-                                if (empty($valuegeome['grade_academics_school'])) {
-                                    $textAcade = 'overall-not-graded.png';
-                                } else {
-                                    $textAcade = strtolower($valuegeome['grade_academics_school']);
-                                    $textAcade = str_replace("-", "-minus", $textAcade);
-                                    $textAcade = 'overall-' . str_replace("+", "-plus", $textAcade) . '.png';
-                                }
-                                $pathImageBest = 'https://alerts.flexidx.com/img/grades/' . $textBest;
-                                $pathImageAca = 'https://alerts.flexidx.com/img/grades/' . $textAcade;
-                                $filtextSchool = '';
-
-                                if (strpos($valuegeome['name_school'], 'Elementary')) {
-                                    $filtextSchool = 'elementary';
-                                } elseif (strpos($valuegeome['name_school'], 'Middle')) {
-                                    $filtextSchool = 'elementary';
-                                } elseif (strpos($valuegeome['name_school'], 'High')) {
-                                    $filtextSchool = 'high';
-                                }
-                                ?>
-                                <div class="clidxboost-td-niche <?php echo $filtextSchool; ?> clidxboost-td-niche-hide">
-                                    <div class="clidxboost-data-item">
-                                        <a target="blank" rel="nofollow"
-                                           href="<?php echo $valuegeome['url']; ?>"><?php echo $valuegeome['name_school']; ?></a>
-                                    </div>
-                                    <div class="clidxboost-data-item"><img class="clidxboost-rangeSchools"
-                                                                           src="<?php echo $pathImageBest; ?>"></div>
-                                    <div class="clidxboost-data-item"><?php echo $valuegeome['grades_offered']; ?></div>
-                                    <div class="clidxboost-data-item"><img class="clidxboost-safelySchools"
-                                                                           src="<?php echo $pathImageAca; ?> "></div>
-                                    <div class="clidxboost-data-item"><?php echo number_format(($valuegeome['distancePoint'] * 0.62137), 1, '.', ''); ?><?php echo __("Miles", IDXBOOST_DOMAIN_THEME_LANG); ?> </div>
-                                    <div class="clidxboost-data-item"><?php echo $valuegeome['character']; ?></div>
-                                </div>
-                            <?php }
-                        }
-                        ?>
-                        <div id="clidxboost-container-loadMore-niche" class="clidxboost-container-loadMore-niche">
-                            <div class="clidxboost-count-niche"><?php echo $response["count"]; ?><?php echo __("more schools", IDXBOOST_DOMAIN_THEME_LANG); ?></div>
-                            <div id="clidxboost-data-loadMore-niche"><?php echo __("Expand", IDXBOOST_DOMAIN_THEME_LANG); ?></div>
-                        </div>
-                        <div class="uc-listingSchools-disclaimer">
-                            <p>
-                                <a class="uc-listingSchools-attributionLink" href="https://www.niche.com/k12"
-                                   target="_blank">
-                                    <?php echo __("K12 School Data", IDXBOOST_DOMAIN_THEME_LANG); ?>
-                                </a>
-                                <?php echo __("provided by", IDXBOOST_DOMAIN_THEME_LANG); ?>
-                                <a href="//www.niche.com/" target="_blank">
-                                    <svg id="niche-logotype" viewBox="0 0 501.59 76.61" width="100%" height="100%">
-                                        <path d="M418.36 17.89a34.14 34.14 0 0 0 6.31 3.89 37.4 37.4 0 0 0 18 3.91c6.54-.25 12.5-2.45 18-4.68 4.44-1.78 9.65-3.69 15.25-3.69h1.55a33.94 33.94 0 0 1 14.33 4.58 29.47 29.47 0 0 1 5.46 3.77 3 3 0 0 0 2 .79 2.26 2.26 0 0 0 2.08-1.34 2.48 2.48 0 0 0-.18-2.39 5.25 5.25 0 0 0-1.14-1.21l-.1-.08a38.92 38.92 0 0 0-6-3.87 39.74 39.74 0 0 0-17.6-4.8c-6.4-.19-12.34 1.79-17.79 4l-.14.06c-5.37 2.15-10.93 4.37-17 4.45h-.37a31 31 0 0 1-19.81-7.42 2.47 2.47 0 0 0-2-.56 2.35 2.35 0 0 0-1.67 1.08 2.68 2.68 0 0 0 0 2.58 3.54 3.54 0 0 0 .82.93zM418.36 37.55a34.34 34.34 0 0 0 6.31 3.89 37.26 37.26 0 0 0 18 3.91c6.52-.25 12.49-2.45 18-4.68 4.44-1.78 9.64-3.69 15.25-3.69h1.55a33.94 33.94 0 0 1 14.33 4.59 29.57 29.57 0 0 1 5.46 3.77 3 3 0 0 0 2 .79 2.26 2.26 0 0 0 2.08-1.34 2.44 2.44 0 0 0-.18-2.39 5.26 5.26 0 0 0-1.14-1.21l-.1-.08a39.05 39.05 0 0 0-6-3.87 39.75 39.75 0 0 0-17.6-4.8c-6.41-.2-12.34 1.79-17.79 4l-.15.06c-5.37 2.15-10.92 4.37-17 4.45h-.36a31 31 0 0 1-19.82-7.42 2.47 2.47 0 0 0-2-.56 2.35 2.35 0 0 0-1.67 1.07 2.68 2.68 0 0 0 0 2.59 3.59 3.59 0 0 0 .83.92zM500.04 60.84l-.1-.08a38.89 38.89 0 0 0-6-3.87 39.75 39.75 0 0 0-17.6-4.8c-6.42-.19-12.34 1.79-17.79 4l-.15.06c-5.37 2.15-10.92 4.37-17 4.45h-.37a31 31 0 0 1-19.81-7.43 2.45 2.45 0 0 0-2-.56 2.35 2.35 0 0 0-1.67 1.07 2.68 2.68 0 0 0 0 2.59 3.56 3.56 0 0 0 .83 1 34.3 34.3 0 0 0 6.31 3.89 37.23 37.23 0 0 0 18 3.91c6.54-.25 12.5-2.45 18-4.68 4.45-1.78 9.66-3.69 15.25-3.69h1.55a34 34 0 0 1 14.31 4.53 29.35 29.35 0 0 1 5.46 3.76 3 3 0 0 0 2 .79 2.26 2.26 0 0 0 2.08-1.34 2.47 2.47 0 0 0-.18-2.39 5.25 5.25 0 0 0-1.12-1.21zM398.18 8.64A39.3 39.3 0 0 0 365.59.8a38.27 38.27 0 0 0-2.65 74.3 37.26 37.26 0 0 0 10.54 1.5 39.81 39.81 0 0 0 22.58-7.09A38.68 38.68 0 0 0 412.3 38.3a38.48 38.48 0 0 0-14.12-29.66zm9.38 29.66a34.85 34.85 0 0 1-14.19 27.8 34 34 0 1 1-19.44-61.94h1.49a34.07 34.07 0 0 1 32.14 34.14z"></path>
-                                        <path d="M389.36 17.69a2.5 2.5 0 0 0-2.49 2.49v29.71L360.4 18.51a2.32 2.32 0 0 0-2.14-.82 2.49 2.49 0 0 0-2.49 2.49v36.79a2.5 2.5 0 0 0 5 0V27.04l26.57 31.5a2.26 2.26 0 0 0 1 .69 2.46 2.46 0 0 0 1 .24 2.5 2.5 0 0 0 2.49-2.49v-36.8a2.5 2.5 0 0 0-2.47-2.49zM81.46 5.99c-2 0-3.54 1.19-3.54 4.18v56.42a3.54 3.54 0 0 0 7.07 0V10.25c0-2.95-1.58-4.26-3.53-4.26zM52.61 5.99c-2 0-3.54 1.19-3.54 4.18V56.3L6.55 7.37a3.25 3.25 0 0 0-1-.78 3.4 3.4 0 0 0-2-.64c-2 0-3.54 1.19-3.54 4.18v56.42a3.54 3.54 0 0 0 7.07 0V18.21L49.8 68.88a3.27 3.27 0 0 0 1.88 1.1 3.49 3.49 0 0 0 4.45-3.4V10.25c.01-2.95-1.57-4.26-3.52-4.26zM234.5 5.99c-2 0-3.53 1.19-3.53 4.18v24.44h-42V10.25c0-2.91-1.58-4.26-3.53-4.26h-.08c-2 0-3.53 1.19-3.53 4.18v56.42a3.54 3.54 0 0 0 3.53 3.53h.08a3.53 3.53 0 0 0 3.53-3.53v-26h42v26a3.535 3.535 0 0 0 7.07 0V10.25c0-2.95-1.58-4.26-3.54-4.26zM124.96 13.78c10.1-5.06 22.05-2.17 29.77 5.71a3.84 3.84 0 0 0 5.31.45 3.36 3.36 0 0 0 0-4.93c-9.51-9.71-23.66-12.35-36.27-7.78-11 4-19.16 14.57-20.7 26.1a32.73 32.73 0 0 0 13.32 30.7 34.05 34.05 0 0 0 36.41 1.85 33.57 33.57 0 0 0 6.45-4.83c1.77-1.68.85-4-.61-5.08a3.59 3.59 0 0 0-4.66.6 25.8 25.8 0 0 1-29.6 4.61c-9.07-4.54-14.29-14.31-14.17-24.27a26.6 26.6 0 0 1 14.75-23.13zM307.27 11.95c2.45 0 3.59-1.33 3.59-3s-1-3-3.52-3h-43.31c-2 0-3.53 1.19-3.53 4.18v56.42a3.54 3.54 0 0 0 3.53 3.53h43.24c2.45 0 3.59-1.33 3.59-3s-1-3-3.52-3h-39.7V40.56h32c2.45 0 3.59-1.33 3.59-3s-1-3-3.51-3h-32.07V11.95zM325.74 20.01a7 7 0 1 1 7-7 7 7 0 0 1-7 7zm0-13.1a6.14 6.14 0 1 0 6 6.1 6.1 6.1 0 0 0-6-6.11z"></path>
-                                        <path d="M326.66 13.4a2.11 2.11 0 0 0 2-2.22 2.25 2.25 0 0 0-2.13-2.25h-2.75a.38.38 0 0 0-.38.46.87.87 0 0 0 0 .1v7.08c0 .5.12.65.46.65s.44-.17.44-.65v-3.14h1.49l1.58 3.15s.34.76.75.55 0-.94 0-.94zm-2.41-3.71h2.11a1.47 1.47 0 0 1 1.35 1.48 1.45 1.45 0 0 1-1.31 1.46h-2.15z"></path>
-                                    </svg>
-                                </a>
-                            </p>
-                            <p>
-                                <?php echo __("School data provided as-is by", IDXBOOST_DOMAIN_THEME_LANG); ?>
-                                <a class="uc-listingSchools-disclaimerLink" href="https://www.niche.com"
-                                   target="_blank">
-                                    Niche</a>,
-                                <?php echo __("a third party. It is the responsibility of the user to evaluate all sources of information. Users should visit all school district web sites and visit all the schools in person to verify and consider all data, including eligibility.", IDXBOOST_DOMAIN_THEME_LANG); ?>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="idxboost-line-properties"></div>
-                </div>
-            </div>
-
-            <!-- ends schools information -->
-
-            <?php
-        } else {
-            echo "";
-        }
-        $output = ob_get_clean();
-        $response["output"] = $output;
-        //echo $output;
-        wp_send_json($response);
-        exit;
-    }
-}
-
 //EN STAGING NO
 if (!function_exists('iboost_print_googlegtm_head_script')) {
     function iboost_print_googlegtm_head_script()
@@ -1470,6 +1318,11 @@ if (!function_exists('flex_share_with_friend_xhr_fn')) {
 if (!function_exists('idx_import_tgbuilding_update_xhr_fn')) {
     function idx_import_tgbuilding_update_xhr_fn()
     {
+        // Editor y administrador (ambos tienen edit_others_posts).
+        if (!current_user_can('edit_others_posts')) {
+            wp_send_json(['status' => false, 'message' => 'Forbidden'], 403);
+        }
+
         global $wpdb;
 
         $response = ['status' => false, 'message' => 'You need install TgBuilding'];
@@ -1486,6 +1339,11 @@ if (!function_exists('idx_import_tgbuilding_update_xhr_fn')) {
 if (!function_exists('idxboost_import_building_xhr_fn')) {
     function idxboost_import_building_xhr_fn()
     {
+        // Editor y administrador (ambos tienen edit_others_posts).
+        if (!current_user_can('edit_others_posts')) {
+            wp_send_json(['status' => false, 'message' => 'Forbidden'], 403);
+        }
+
         global $wp, $wpdb, $flex_idx_info, $flex_idx_lead;
         $access_token = flex_idx_get_access_token();
         $page = isset($_POST['page']) ? trim(strip_tags($_POST['page'])) : 0;
@@ -7382,7 +7240,7 @@ if (!function_exists('flex_idx_register_assets')) {
                 'has_enterprise_recaptcha' => isset($flex_idx_info['agent']['has_enterprise_recaptcha']) ? (bool)$flex_idx_info['agent']['has_enterprise_recaptcha'] : false,
                 'has_cms' => isset($flex_idx_info['agent']['has_cms']) ? (bool)$flex_idx_info['agent']['has_cms'] : false,
                 'recaptcha_site_key' => isset($flex_idx_info['agent']['recaptcha_site_key']) ? $flex_idx_info['agent']['recaptcha_site_key'] : null,
-                'recaptcha_api_key' => isset($flex_idx_info['agent']['recaptcha_api_key']) ? $flex_idx_info['agent']['recaptcha_api_key'] : null,
+                // recaptcha_api_key no se expone: es credencial de servidor (createAssessment).
                 'overwrite_settings' => $search_filter_settings,
                 'security' => wp_create_nonce('ajax_nonce'),
         ));
@@ -10393,6 +10251,51 @@ if (!function_exists('idxboost_cms_refresh_header_footer_cache')) {
     }
 }
 add_action('idxboost_cms_refresh_header_footer_cache_event', 'idxboost_cms_refresh_header_footer_cache');
+
+if (!function_exists('idxboost_public_payload')) {
+    /**
+     * Quita credenciales de servidor antes de imprimir datos en el HTML.
+     *
+     * Las plantillas hacen json_encode() de get_option('idxboost_agent_info') y de
+     * la respuesta del builder-service (data_cms_info). Esos arrays traen anidado
+     * el registro completo del usuario del cPanel (tripwire.data.data.user,
+     * infoUserCpanel, data.user...), incluido el secret de reCAPTCHA y la API key
+     * de Follow Up Boss. Ningun JS del front los usa. Se eliminan a cualquier
+     * profundidad por nombre de clave.
+     */
+    function idxboost_public_payload($data, $depth = 0)
+    {
+        static $deny = null;
+
+        if (null === $deny) {
+            $deny = apply_filters('idxboost_public_payload_denylist', array(
+                'google_captcha_private_key',
+                'recaptcha_api_key',
+                'follow_up_boss_api_key',
+            ));
+            $deny = array_flip(array_map('strtolower', $deny));
+        }
+
+        if ($depth > 20 || (!is_array($data) && !is_object($data))) {
+            return $data;
+        }
+
+        $out = array();
+        foreach ((array) $data as $key => $value) {
+            if (is_string($key) && isset($deny[strtolower($key)])) {
+                continue;
+            }
+            $out[$key] = idxboost_public_payload($value, $depth + 1);
+        }
+
+        // Un objeto al que se le quitaron todas las claves sigue siendo {} en JSON, no [].
+        if (is_object($data) || (empty($out) && !empty($data))) {
+            return (object) $out;
+        }
+
+        return $out;
+    }
+}
 
 if (!function_exists('idxboost_cms_get_header_footer')) {
     function idxboost_cms_get_header_footer()

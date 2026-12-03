@@ -150,7 +150,7 @@ function obtenerEnlaceFooter($html, $texto)
 			force_registration: Boolean(<?php echo $force_registration; ?>),
 			force_registration_forced: <?php echo  $force_registration == "1" ? json_encode($force_registration_forced) : "undefined"; ?>,
 			signup_left_clicks: <?php echo  $force_registration == "1" ? $signup_left_clicks : "undefined"; ?>,
-			agent_info:<?php echo json_encode($idxboost_agent_info); ?>,
+			agent_info:<?php echo json_encode(idxboost_public_payload($idxboost_agent_info)); ?>,
 			access_token:"<?php echo $api_idx_access_token; ?>",
 			board_info : <?php echo @json_encode($idxboost_search_settings['board_info']); ?>,
 
@@ -164,7 +164,7 @@ function obtenerEnlaceFooter($html, $texto)
 				? [] 
 				: array_map('trim', explode(',', $atts['tags']))); ?>,
 			footer_data: <?php echo json_encode($footerData); ?>,
-			data_cms_info: <?php echo json_encode($data_cms_info); ?>,
+			data_cms_info: <?php echo json_encode(idxboost_public_payload($data_cms_info)); ?>,
 		}	
 		
 		window.idxtoken = "<?php echo $access_token_service; ?>";

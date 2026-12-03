@@ -286,12 +286,6 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
             'long' => $property['lng'],
             'distance' => $schoolRatio
     );
-    $sendParams = array('parameter' => $arraydata);
-    $outputlatlong = idxboost_remote_request(IDX_BOOTS_NICHE, array(
-            'timeout' => IDXBOOST_HTTP_TIMEOUT_RENDER,
-            'body'    => $sendParams,
-    ));
-    $outtemporali = json_decode($outputlatlong, true);
 
     $more_info_property = [];
     if (is_array($property) && array_key_exists("more_info_property", $property) && is_array($property["more_info_property"]) && count($property["more_info_property"]) > 0) {
@@ -680,11 +674,11 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                     </div>
 
 
-                    <?php if ( $flex_idx_info["board_id"] == "43" && !empty($broker_name) ) { ?>
+                    <?php if ( $boardId == "43" && !empty($broker_name) ) { ?>
                         <!--<p><b>Listing Courtesy of </b><?php echo $broker_name; ?></p>-->
                     <?php } ?>
 
-                    <?php if (in_array($flex_idx_info["board_id"], [31, 33])) {
+                    <?php if (in_array($boardId, [31, 33])) {
                         if ($type_lookup == "sold" || $property['is_rental'] != 0){ ?>
 
                             <div class="ib-pdescription-title min"
@@ -763,7 +757,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                             <li class="ib-pilitem ib-pilbaths">
                                 <span class="ib-pilnumber ib-mobile-bath-both"><?php echo $property['bath']; ?></span>
                                 <?php
-                                if ($idx_v != "1" || ($idx_v == "1" && $flex_idx_info["board_id"] != "36")) { ?>
+                                if ($idx_v != "1" || ($idx_v == "1" && $boardId != "36")) { ?>
                                     <span class="ib-pilnumber ib-mobile-bath"><?php echo((floatval($property["baths_half"]) > 0) ? floatval($property['bath']) + 0.5 : $property['bath']); ?></span>
                                 <?php } else { ?>
                                     <span class="ib-pilnumber ib-mobile-bath"><?php echo $property['bath']; ?></span>
@@ -773,7 +767,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                                 <span class="ib-piltxt"><?php echo __("Bath", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
                                 <span class="ib-piltxt -min"><?php echo __("Bath", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
                             </li>
-                            <?php if ($idx_v != "1" || ($idx_v == "1" && $flex_idx_info["board_id"] != "36")) { ?>
+                            <?php if ($idx_v != "1" || ($idx_v == "1" && $boardId != "36")) { ?>
 
                                 <li class="ib-pilitem ib-pilhbaths ms-hidden-mb">
                                     <span class="ib-pilnumber"><?php echo $property['baths_half']; ?></span>
@@ -981,7 +975,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                             <button class="ib-active-float-form"><?php echo __("Contact Agent", IDXBOOST_DOMAIN_THEME_LANG); ?></button>
                         </div>
                     </div>
-                    <?php if ($flex_idx_info["board_id"] == "43"){ ?>
+                    <?php if ($boardId == "43"){ ?>
                         <div class="ms-detail-listing-courtesy">
                             <p>Listing courtesy of: Rsident Realty. tel: <a href="tel:<?php echo $property["phone_office"];?>"><?php echo $property["phone_office"];?></a> | <?php echo $property["office_name"]; ?></p>
                         </div>
@@ -1313,7 +1307,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
 
 
                                     <?php 
-                                        if ($flex_idx_info["board_id"] == "31"){ 
+                                        if ($boardId == "31"){ 
 
                                             if($type_lookup !== "sold"){
                                                 $infoMessageBord31 = '<div class="ms-min-info-text">** Value based on difference between Current Date and the On Market Date of the listing.</div>';
@@ -1359,7 +1353,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                                             <?php } ?>
                                     <?php } ?>
 
-                                    <?php if ($flex_idx_info["board_id"] == "31") { ?>
+                                    <?php if ($boardId == "31") { ?>
                                         <li class="icon-time">
                                             <span class="ib-plist-st"><?php echo __("Cumulative Days On Market", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
                                             <span class="ib-plist-pt"><?php echo $property["rec_cdom"]; ?></span>
@@ -1376,7 +1370,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                                         <?php } ?>
                                     <?php } ?>
 
-                                    <?php if (($flex_idx_info["board_id"] == "36") && (!empty($property["more_info"]) && array_key_exists("county", $property["more_info"]))) { ?>
+                                    <?php if (($boardId == "36") && (!empty($property["more_info"]) && array_key_exists("county", $property["more_info"]))) { ?>
                                         <li class="icon-houses">
                                             <span class="ib-plist-st"><?php echo __('Community Name', IDXBOOST_DOMAIN_THEME_LANG); ?></span>
                                             <span class="ib-plist-pt"><?php echo $property["more_info"]['county']; ?></span>
@@ -2063,7 +2057,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                                             </li>
                                         <?php } ?>
 
-                                        <?php if (in_array($flex_idx_info["board_id"], [33]) && ($property['is_rental'] == 1)) { ?>
+                                        <?php if (in_array($boardId, [33]) && ($property['is_rental'] == 1)) { ?>
 
 
                                             <?php if (!empty($property["more_info"]["move_costs"])) { ?>
@@ -2366,7 +2360,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                                             </li>
                                         <?php } ?>
 
-                                        <?php if (in_array($flex_idx_info["board_id"], [33]) && ($property['is_rental'] == 1)) { ?>
+                                        <?php if (in_array($boardId, [33]) && ($property['is_rental'] == 1)) { ?>
 
 
                                             <?php if (!empty($property["more_info"]["move_costs"])) { ?>
@@ -2433,7 +2427,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                             <ul class="ms-sf-similar-properties-list"></ul>
                         </div>
 
-                        <?php if (in_array($flex_idx_info["board_id"], ["13", "14"])) { ?>
+                        <?php if (in_array($boardId, ["13", "14"])) { ?>
                             <div class="ib-idx-info">
                                 <div class="ms-msg">
                                     <?php if (array_key_exists('board_info', $property) && array_key_exists("last_check_timestamp", $property['board_info']) && !empty($property['board_info']["last_check_timestamp"])) { ?>
@@ -2498,6 +2492,9 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                                             
                                             $disclaimer = str_replace('{AgentPhone}', $agent_phone_property, $disclaimer);
                                             $disclaimer = str_replace('{AgentName}', $agent_name_property, $disclaimer);
+
+                                            $disclaimer = str_replace('{agentPhone}', $agent_phone_property, $disclaimer);
+                                            $disclaimer = str_replace('{agentName}', $agent_name_property, $disclaimer);
 
                                             $disclaimer = str_replace('{time_last_update}', $formatDT, $disclaimer);
                                             $disclaimer = str_replace('{name_website}', $company_name, $disclaimer);
@@ -2853,7 +2850,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                 },
                 "data": JSON.stringify({
                     "mls_num": '<?php echo $property["mls_num"]; ?>',
-                    "board_id": '<?php echo $flex_idx_info["board_id"]; ?>',
+                    "board_id": '<?php echo $boardId; ?>',
                     "extra_board_id": '<?php echo implode(",", $list_board_ids); ?>'
 
                 }),
@@ -3434,8 +3431,9 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                 return {
                     'mortgage': (financing_price),
                     'down_payment': (down_payment),
-                    'monthly': (month_payment).toFixed(2),
-                    'total_monthly': (total_monthly).toFixed(2)
+                    // Separador de miles: 3104.51 -> 3,104.51
+                    'monthly': month_payment.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+                    'total_monthly': total_monthly.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 };
             }
 
@@ -3596,7 +3594,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
 //TODO: Esta es una solución temporal para ejecutar el modal del registro en modo force cuando nos encontramos en el bord de Canadá y en un SOLD property
 se debe mejorar la validación de SOLD ya que esta solución captura el termino "sold" de la url, a futuro este valor ya no estará presente en la misma
 -->
-<?php if (in_array($flex_idx_info["board_id"], ["36"])) { ?>
+<?php if (in_array($boardId, ["36"])) { ?>
     <script>
         setTimeout(function () {
 

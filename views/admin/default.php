@@ -291,7 +291,7 @@
       ?>
       <?php endif; endif; ?>
       <div class="flex-info-synchronize">
-        <p>Important! Some edits from the Control Panel need to synchronized with your Wordpress dashboard to reflect in your website; All edits of personal information from My Account (Phone, email, etc...)</p>
+        <p>Important! Some edits from the Control Panel need to be  synchronized with your Wordpress dashboard to reflect in your website; All edits of personal information from My Account (Phone, email, etc...)</p>
         <p>New Filter Pages & Building Pages (Only the first time your create them,  edits do not require synchronization.</p>
       </div>
     </form>

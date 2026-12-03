@@ -28,10 +28,12 @@ add_action('wp_ajax_flex_share_with_friend', 'flex_share_with_friend_xhr_fn');
 add_action('wp_ajax_nopriv_flex_share_with_friend', 'flex_share_with_friend_xhr_fn');
 
 add_action('wp_ajax_idxboost_import_building', 'idxboost_import_building_xhr_fn');
-add_action('wp_ajax_nopriv_idxboost_import_building', 'idxboost_import_building_xhr_fn');
+// Solo admin: el handler publico (nopriv) se quito -- cualquier visitante podia lanzar el import.
+// add_action('wp_ajax_nopriv_idxboost_import_building', 'idxboost_import_building_xhr_fn');
 
 add_action('wp_ajax_idx_import_tgbuilding_update', 'idx_import_tgbuilding_update_xhr_fn');
-add_action('wp_ajax_nopriv_idx_import_tgbuilding_update', 'idx_import_tgbuilding_update_xhr_fn');
+// Solo admin: el handler publico (nopriv) se quito -- cualquier visitante podia lanzar el import.
+// add_action('wp_ajax_nopriv_idx_import_tgbuilding_update', 'idx_import_tgbuilding_update_xhr_fn');
 
 add_action('wp_ajax_idxboost_get_data_slider', 'idxboost_get_data_slider_xhr_fn');
 add_action('wp_ajax_nopriv_idxboost_get_data_slider', 'idxboost_get_data_slider_xhr_fn');
@@ -124,9 +126,6 @@ add_action('wp_ajax_nopriv_iboost_try_save_filter', 'iboost_try_save_filter_xhr_
 add_action('wp_ajax_flex_autocomplete', 'flex_idx_autocomplete_xhr_fn');
 add_action('wp_ajax_nopriv_flex_autocomplete', 'flex_idx_autocomplete_xhr_fn');
 
-// autocomplete
-add_action('wp_ajax_ib_schools_info', 'ib_schools_info_xhr_fn');
-add_action('wp_ajax_nopriv_ib_schools_info', 'ib_schools_info_xhr_fn');
 
 // lead signup
 add_action('wp_ajax_flex_idx_lead_signup', 'flex_lead_signup_xhr_fn');
