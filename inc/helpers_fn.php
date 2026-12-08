@@ -10242,7 +10242,7 @@ if (!function_exists('idxboost_cms_refresh_header_footer_cache')) {
         }
 
         if (is_array($decoded)) {
-            set_transient($tkey, $decoded, 15 * MINUTE_IN_SECONDS);
+            set_transient($tkey, $decoded, 10); // CMS: header/footer se refresca cada 10 s; el dato de cuenta llega por hash de version en api-cms
             // Copia stale (autoload off) para servir si el API falla
             update_option($tkey . '_stale', $decoded, false);
         }
@@ -10344,6 +10344,124 @@ if (!function_exists('idxboost_cms_get_header_footer')) {
         }
 
         return $idxboost_cms_header_footer;
+    }
+}
+
+/**
+ * Devuelve el objeto que lee la app de React en window.idx_main_settings.footer_data.
+ *
+ * Fuentes:
+ *  - Plugin (flex_idx_info['agent']): teléfono, email, dirección, marca y logo de broker de respaldo.
+ *  - Endpoint (idxboost_cms_get_header_footer, con caché): logo, disclaimer, realtorLogo y broker.
+ *  - Constantes: enlaces legales, copyright y URLs de marca.
+ *
+ * Las claves opcionales del tipo de React (broker?, logoText?) se omiten cuando no hay datos,
+ * en vez de mandarlas como null.
+ */
+if (!function_exists('idxboost_build_footer_data')) {
+    function idxboost_build_footer_data(): array
+    {
+        $result = idxboost_cms_get_header_footer();
+        $result = is_array($result) ? $result : [];
+
+        $info   = $GLOBALS['flex_idx_info'] ?? flex_idx_get_info();
+        $agent  = (is_array($info) && isset($info['agent']) && is_array($info['agent'])) ? $info['agent'] : [];
+        $data   = (isset($result['data']) && is_array($result['data'])) ? $result['data'] : [];
+        $header = $data['header'] ?? [];
+        $footer = $data['footer'] ?? [];
+
+        // ---- Marca: 'idxboost' | 'tremgroup' | null (otra marca: no se muestra bloque) ----
+        $brand = ($agent['company_footer_name'] ?? '') ?: 'tremgroup';
+        $brand = in_array($brand, ['idxboost', 'tremgroup'], true) ? $brand : null;
+        $rel   = !empty($agent['company_footer_follow']) ? 'follow' : 'nofollow';
+
+        // ---- Logo: texto o imagen (tipo desde header, URL desde footer) ----
+        $isTextLogo = ($header['logo']['type'] ?? 'image') === 'text';
+        $logo       = $isTextLogo ? '' : (string) ($footer['logo']['src'] ?? '');
+        $logoText   = $isTextLogo
+            ? ['title' => (string) ($header['logo']['title'] ?? ''), 'tagline' => (string) ($header['logo']['tagline'] ?? '')]
+            : null;
+
+        // ---- Dirección (plugin) ----
+        $parts = array_values(array_filter([
+            $agent['agent_address']  ?? '',
+            $agent['agent_address2'] ?? '',
+            $agent['agent_city']     ?? '',
+        ]));
+        $stateZip = trim(($agent['agent_state'] ?? '') . ' ' . ($agent['agent_zip_code'] ?? ''));
+        if ($stateZip !== '') {
+            $parts[] = $stateZip;
+        }
+        $address     = implode(', ', $parts);
+        $addressLink = $address !== ''
+            ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($address)
+            : '';
+
+        // ---- Broker: { slug?, link?, logo? } ----
+        // Slug: misma detección que el header dinámico (template_id contiene el slug).
+        $brokerUrls = [
+            'avanti'          => 'https://avantiway.com/',
+            'cervera'         => 'https://cervera.com',
+            'compass'         => 'https://compass.com',
+            'luxe-properties' => 'https://luxeknows.com',
+            'resf'            => 'https://resf.com',
+            'sothebys-canada' => 'https://sothebysrealty.ca/en',
+            'tzinker'         => 'https://tzinker.com',
+        ];
+        $templateId = (string) ($data['template_id'] ?? '');
+        $company    = 'standard';
+        foreach (array_keys($brokerUrls) as $slug) {
+            if (strpos($templateId, $slug) !== false) {
+                $company = $slug;
+                break;
+            }
+        }
+        // Logo: el del footer del CMS; si está vacío, el del plugin.
+        $brokerLogo = (string) (($footer['brokerLogo']['src'] ?? '') ?: ($agent['broker_logo_file'] ?? ''));
+        $broker     = null;
+        if ($company !== 'standard' || $brokerLogo !== '') {
+            // Sin claves vacías: sin link, React pinta el <a> sin href (no recarga la página).
+            $broker = array_filter([
+                'slug' => $company,
+                'link' => $brokerUrls[$company] ?? '',
+                'logo' => $brokerLogo,
+            ], 'strlen');
+        }
+
+        // Sin 'style': React no aplica estilos en línea (--footer-*) y el footer usa los estilos del CSS.
+
+        $footer_data = [
+            // Campos del objeto acordado
+            'logo'              => $logo,
+            'phone'             => (string) ($agent['agent_contact_phone_number'] ?? ''),
+            'email'             => (string) ($agent['agent_contact_email_address'] ?? ''),
+            'address'           => $address,
+            'addressLink'       => $addressLink,
+            'disclaimer'        => (string) ($footer['disclaimer'] ?? ''),
+            'realtorLogo'       => (string) ($footer['associationLogo']['src'] ?? ''),
+            'termsLink'         => '/terms-and-conditions/',
+            'privacyLink'       => '/terms-and-conditions/#atospp-privacy',
+            'accessibilityLink' => '/accessibility/',
+            'copyright'         => '© ' . date('Y') . ' All Rights Reserved',
+
+            // Marca
+            'brand'             => $brand,
+            'brandRel'          => $rel,
+            'tremgroupLogo'     => $brand === 'tremgroup' ? 'https://idxboost-spw-assets.idxboost.us/assets/images/logo-tremgroup-150x18.svg' : '',
+            'tremgroupLink'     => $brand === 'tremgroup' ? 'https://www.tremgroup.com' : '',
+            'idxboostLogo'      => '', // vacío: React renderiza el SVG cuando brand = 'idxboost'
+            'idxboostLink'      => $brand === 'idxboost' ? 'https://www.idxboost.com' : '',
+        ];
+
+        // Opcionales: solo se envían cuando hay datos.
+        if ($logoText !== null) {
+            $footer_data['logoText'] = $logoText;
+        }
+        if ($broker !== null) {
+            $footer_data['broker'] = $broker;
+        }
+
+        return $footer_data;
     }
 }
 

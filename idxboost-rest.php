@@ -451,6 +451,17 @@ class IDXBoost_REST_API_Endpoints
                         'status' => '200',
                         'message' => 'OK'
                     ];
+                } elseif ($cache_group === 'header_footer') {
+                    $hf_key = $transient_keys['header_footer'];
+                    delete_transient($hf_key);
+                    // Sin borrar la copia _stale, el primer visitante recibe el header viejo.
+                    delete_option($hf_key . '_stale');
+                    idxboost_cms_queue_background_refresh('idxboost_cms_refresh_header_footer_cache');
+
+                    $response = [
+                        'status' => '200',
+                        'message' => 'OK'
+                    ];
                 } elseif (!array_key_exists($cache_group, $transient_keys)) {
                     $response = [
                         'status' => '400',

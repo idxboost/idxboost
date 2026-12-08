@@ -62,6 +62,8 @@ class ICC_Frontend {
 		add_action( 'wp_body_open', array( $this, 'body_open' ), 1 );
 		add_action( 'wp_footer', array( $this, 'footer' ), 1000 );
 
+		$this->dedupe_idxb_gtm();
+
 		if ( ! empty( $this->o['idxb_compat'] ) && class_exists( 'ICC_IDXBoost' ) && ICC_IDXBoost::detected() ) {
 			new ICC_IDXBoost( $this->o );
 		}
@@ -70,6 +72,21 @@ class ICC_Frontend {
 		$this->recaptcha = ICC_Integrations::recaptcha_cat( $this->o );
 		if ( $this->handles || $this->recaptcha ) {
 			add_filter( 'script_loader_tag', array( $this, 'block_handle' ), 999, 3 );
+		}
+	}
+
+	/**
+	 * When a GTM integration of this module is enabled (Standard or Consent Mode v2), it owns GTM:
+	 * drop the copy IDXBoost prints from its agent settings (head script + body noscript).
+	 * Otherwise the container loads twice and every tag fires twice.
+	 * Only the GTM callbacks are removed; other callbacks on idx_gtm_head (schema) keep running.
+	 * Runs before ICC_IDXBoost wraps the hooks, so the plain callbacks are still registered.
+	 */
+	private function dedupe_idxb_gtm() {
+		$active = ICC_Integrations::active( $this->o );
+		if ( isset( $active['gtm'] ) || isset( $active['gtm_cm'] ) ) {
+			remove_action( 'idx_gtm_head', 'iboost_print_googlegtm_head_script', 0 );
+			remove_action( 'idx_gtm_body', 'iboost_print_googlegtm_body_script', 0 );
 		}
 	}
 
