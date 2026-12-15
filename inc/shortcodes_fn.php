@@ -2060,15 +2060,35 @@ function insert_fb_in_head()
                     $property_image =  ( array_key_exists("images_url", $responseNewDevelopment["data"]) && is_array($responseNewDevelopment["data"]["images_url"]) && count($responseNewDevelopment["data"]["images_url"]) >0 )  ? $responseNewDevelopment["data"]["images_url"][0] : "";
                 }
 
+            // {building_name}: Buyer Representation by {site_name} ({company_name})
+            $nd_title = idxboost_new_development_seo_title($address_property);
+            $nd_description = idxboost_new_development_seo_description($addressPropertyDescription);
+
+            // El canonical de WordPress no sirve para esta pagina virtual: se imprime el propio.
+            remove_action('wp_head', 'rel_canonical');
+
             if (!empty($flex_idx_info['agent']['has_cms']) && $flex_idx_info['agent']['has_cms'] != false) { ?>
-                <title><?php bloginfo('name'); ?> - <?php echo $address_property . ' | ' . get_bloginfo(); ?></title>
+                <title><?php echo esc_html($nd_title); ?></title>
             <?php } ?>
-            <meta property="og:title" content="<?php bloginfo('name'); ?> - <?php echo $address_property . ' | ' . get_bloginfo(); ?>"/>
+            <?php if ($nd_description !== '') { ?>
+            <meta name="description" content="<?php echo esc_attr($nd_description); ?>"/>
+            <?php } ?>
+            <link rel="canonical" href="<?php echo esc_url($domain_host); ?>"/>
+            <meta property="og:site_name" content="<?php echo esc_attr(get_bloginfo('name')); ?>"/>
+            <meta property="og:title" content="<?php echo esc_attr($nd_title); ?>"/>
             <meta property="og:type" content="website"/>
-            <meta property="og:url" content="<?php echo $domain_host; ?>"/>
-            <meta property="og:description" content="<?php echo $addressPropertyDescription; ?>"/>
-            <meta property="og:image" content="<?php echo $property_image; ?>"/>
-        <?php 
+            <meta property="og:url" content="<?php echo esc_url($domain_host); ?>"/>
+            <meta property="og:description" content="<?php echo esc_attr($nd_description); ?>"/>
+            <?php if (!empty($property_image)) { ?>
+            <meta property="og:image" content="<?php echo esc_url($property_image); ?>"/>
+            <?php } ?>
+            <meta name="twitter:card" content="<?php echo !empty($property_image) ? 'summary_large_image' : 'summary'; ?>"/>
+            <meta name="twitter:title" content="<?php echo esc_attr($nd_title); ?>"/>
+            <meta name="twitter:description" content="<?php echo esc_attr($nd_description); ?>"/>
+            <?php if (!empty($property_image)) { ?>
+            <meta name="twitter:image" content="<?php echo esc_url($property_image); ?>"/>
+            <?php } ?>
+        <?php
         }
 
         // echo '<!-- debug:uri ';

@@ -37,7 +37,7 @@ $signup_left_clicks = ($force_registration == "1" &&  isset($flex_idx_info["agen
 	<script>
 		// var localURL = '<?php echo get_stylesheet_directory_uri(); ?>/shortcode/idx-search/';
 		var __flex_g_settings = {
-			propertyDetailPermalink: '<?php echo get_site_url(); ?>/property'
+			propertyDetailPermalink: '<?php echo esc_url(idxboost_get_property_base_url()); ?>'
 		};
 
 		__flex_idx_search_filter_v2 = {
@@ -190,6 +190,8 @@ $signup_left_clicks = ($force_registration == "1" &&  isset($flex_idx_info["agen
 		if (isset($apiResponse['items']) && is_array($apiResponse['items'])) {
 			$jsonData = [];
 			$baseUrl = get_site_url();
+			// URL de detalle segun el slug de propiedad configurado en el sitio.
+			$propertyBaseUrl = idxboost_get_property_base_url();
 
 			foreach ($apiResponse['items'] as $item) {
 				$propertyType = ($item['class_id'] == 1) ? "Apartment" : "SingleFamilyResidence";
@@ -218,8 +220,14 @@ $signup_left_clicks = ($force_registration == "1" &&  isset($flex_idx_info["agen
 						"longitude" => $item['lng']
 					],
 					"image" => $item['imagens'][0] ?? "",
-					"url" => $baseUrl . '/' . $item['slug']
+					"url" => $propertyBaseUrl . '/' . $item['slug']
 				];
+			}
+
+			// BreadcrumbList (Home > pagina actual), una sola vez por pagina.
+			$breadcrumbSchema = idxboost_schema_breadcrumb_list();
+			if (!empty($breadcrumbSchema)) {
+				$jsonData[] = $breadcrumbSchema;
 			}
 
 			if (!empty($jsonData)) {
@@ -238,8 +246,8 @@ $signup_left_clicks = ($force_registration == "1" &&  isset($flex_idx_info["agen
 					?>
 					<tr>
 						<td><?php echo $i; ?></td>
-						<td><a href="<?php echo get_home_url() . '/property/' . $item['slug']; ?>"><?php echo $item['mls_num']; ?></a></td>
-						<td><a href="<?php echo get_home_url() . '/property/' . $item['slug']; ?>"><?php echo $item['full_address']; ?></a></td>
+						<td><a href="<?php echo $propertyBaseUrl . '/' . $item['slug']; ?>"><?php echo $item['mls_num']; ?></a></td>
+						<td><a href="<?php echo $propertyBaseUrl . '/' . $item['slug']; ?>"><?php echo $item['full_address']; ?></a></td>
 					</tr>
 					<?php
 				}

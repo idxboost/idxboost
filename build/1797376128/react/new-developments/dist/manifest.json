@@ -19,7 +19,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-D-EOxkqE.js",
+    "file": "assets/index-0eM8Hk4K.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -34,11 +34,11 @@
       "src/modules/collections/components/Modals/SchedulerModal/index.tsx"
     ],
     "css": [
-      "assets/index-B2GiFCzM.css"
+      "assets/index-BzJExI8y.css"
     ]
   },
   "src/modules/collections/components/Map/index.tsx": {
-    "file": "assets/index-DpoJsllD.js",
+    "file": "assets/index-Be8nefFe.js",
     "name": "index",
     "src": "src/modules/collections/components/Map/index.tsx",
     "isDynamicEntry": true,
@@ -50,7 +50,7 @@
     ]
   },
   "src/modules/collections/components/Modals/ContactModal/index.tsx": {
-    "file": "assets/index-Dq9WiiR-.js",
+    "file": "assets/index-DhJoaoqb.js",
     "name": "index",
     "src": "src/modules/collections/components/Modals/ContactModal/index.tsx",
     "isDynamicEntry": true,
@@ -62,7 +62,7 @@
     ]
   },
   "src/modules/collections/components/Modals/SchedulerModal/index.tsx": {
-    "file": "assets/index-DwBJQa5P.js",
+    "file": "assets/index-Cq-JsPAb.js",
     "name": "index",
     "src": "src/modules/collections/components/Modals/SchedulerModal/index.tsx",
     "isDynamicEntry": true,

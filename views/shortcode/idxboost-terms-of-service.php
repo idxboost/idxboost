@@ -112,7 +112,7 @@
       <li><?php echo __("Conduct research and analysis", IDXBOOST_DOMAIN_THEME_LANG); ?></li>
       <li><?php echo __("Display content based upon your interests", IDXBOOST_DOMAIN_THEME_LANG); ?></li>
     </ul>
-    <p><?php echo __("By clicking the Submit button, you agree to have your information shared with us and for us to contact you via telephone, mobile phone (including through automated dialing, text SMS/MMS, or pre-recorded messaging) and/or email, even if your telephone number is on a corporate, state, or the National Do Not Call Registry, and you agree to our Privacy Policy", IDXBOOST_DOMAIN_THEME_LANG); ?>.</p>
+    <p><?php echo __("By clicking the Submit button, you agree to have your information shared with us and for us to contact you via telephone, mobile phone (including through automated dialing, text SMS/MMS, or pre-recorded messaging) and/or email, and you agree to our Privacy Policy", IDXBOOST_DOMAIN_THEME_LANG); ?>.</p>
     <p><?php echo __("To opt out, you can reply “stop” at any time or click the unsubscribe link in the emails", IDXBOOST_DOMAIN_THEME_LANG); ?>.</p>
   </div>
 

@@ -58,6 +58,7 @@ $api_idx_access_token = flex_idx_get_access_token();
 		signup_left_clicks: <?php echo  $force_registration == "1" ? $signup_left_clicks : "undefined"; ?>,
 		search_settings: <?php echo json_encode($idxboost_search_settings); ?>,
 		agent_info:<?php echo json_encode(idxboost_public_payload($idxboost_agent_info)); ?>,
+		term_condition: <?php echo json_encode((object) idxboost_public_payload(get_option('idxboost_term_condition', array()))); ?>,
 		access_token:"<?php echo $api_idx_access_token; ?>",
 		board_info : <?php echo @json_encode($idxboost_search_settings['board_info']); ?>
 	}

@@ -18,7 +18,11 @@ function custom_title($title_parts)
 
     if ($GLOBALS["idx_path_development_detailt"] == $page_slug) {
         $detail_new_development = title_flex_idx_new_development_detail_sc($wp);
-        $title_parts['title'] = (array_key_exists("data", $detail_new_development) && is_array($detail_new_development["data"]) && count($detail_new_development["data"]) > 0 && array_key_exists("building_name", $detail_new_development["data"])) ? get_bloginfo('name') . " - " . $detail_new_development["data"]["building_name"] . ' | ' . get_bloginfo() : "";
+        if (array_key_exists("data", $detail_new_development) && is_array($detail_new_development["data"]) && !empty($detail_new_development["data"]["building_name"])) {
+            $title_parts['title'] = idxboost_new_development_seo_title($detail_new_development["data"]["building_name"]);
+            // El titulo ya incluye el nombre del sitio: evitar que WordPress lo agregue otra vez.
+            unset($title_parts['site'], $title_parts['tagline']);
+        }
 
     }
 
@@ -58,6 +62,92 @@ if (!function_exists('title_flex_idx_new_development_detail_sc')) {
         return (is_array($responseNewDevelopment) && count($responseNewDevelopment) > 0) ? $responseNewDevelopment : [];
     }
 
+}
+
+if (!function_exists('idxboost_get_property_base_url')) {
+    /**
+     * URL base del detalle de propiedad segun el slug configurado del sitio
+     * (slugs_settings > property), sin "/" final. Ej: https://sitio.com/property
+     */
+    function idxboost_get_property_base_url()
+    {
+        global $flex_idx_info, $wpdb;
+        static $base_url = null;
+
+        if (null !== $base_url) {
+            return $base_url;
+        }
+
+        $slug = '';
+
+        // 1. Pagina de detalle ya cargada en $flex_idx_info / idxboost_list_pages().
+        $pages = (is_array($flex_idx_info) && !empty($flex_idx_info['pages'])) ? $flex_idx_info['pages'] : idxboost_list_pages();
+        if (is_array($pages) && !empty($pages['flex_idx_property_detail']['post_name'])) {
+            $slug = $pages['flex_idx_property_detail']['post_name'];
+        }
+
+        // 2. La pagina con el shortcode [flex_idx_property_detail] (la que actualiza slugs_settings).
+        if ($slug === '') {
+            $slug = (string) $wpdb->get_var(
+                "SELECT post_name FROM {$wpdb->posts}
+                 WHERE post_type = 'flex-idx-pages' AND post_status = 'publish'
+                 AND post_content = '[flex_idx_property_detail]'
+                 ORDER BY ID ASC LIMIT 1"
+            );
+        }
+
+        // 3. Slug por defecto del plugin, modificable con el filtro.
+        if ($slug === '') {
+            $slug = 'property';
+        }
+
+        $slug = apply_filters('idxboost_property_slug', trim($slug, '/'));
+        $base_url = rtrim(site_url(), '/') . '/' . $slug;
+
+        return $base_url;
+    }
+}
+
+if (!function_exists('idxboost_new_development_seo_title')) {
+    /**
+     * Titulo SEO del detalle de new development:
+     * {building_name}: Buyer Representation by {company_name}
+     * Sin company_name queda "{building_name}: Buyer Representation".
+     */
+    function idxboost_new_development_seo_title($building_name)
+    {
+        $term_condition = get_option('idxboost_term_condition');
+        $company_name = (is_array($term_condition) && !empty($term_condition['company_name'])) ? $term_condition['company_name'] : '';
+
+        $title = $building_name . ': Buyer Representation';
+        if ($company_name !== '') {
+            $title .= ' by ' . $company_name;
+        }
+
+        return $title;
+    }
+}
+
+if (!function_exists('idxboost_new_development_seo_description')) {
+    /**
+     * Descripcion SEO: texto plano, sin HTML ni saltos de linea, recortado a ~160 caracteres.
+     */
+    function idxboost_new_development_seo_description($description, $max_length = 160)
+    {
+        $text = wp_strip_all_tags((string) $description, true);
+        $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode($text, ENT_QUOTES, 'UTF-8')));
+
+        if (function_exists('mb_strlen') && mb_strlen($text, 'UTF-8') > $max_length) {
+            $cut = mb_substr($text, 0, $max_length - 1, 'UTF-8');
+            $last_space = mb_strrpos($cut, ' ', 0, 'UTF-8');
+            if ($last_space !== false && $last_space > $max_length * 0.6) {
+                $cut = mb_substr($cut, 0, $last_space, 'UTF-8');
+            }
+            $text = rtrim($cut, " ,.;:-") . '…';
+        }
+
+        return $text;
+    }
 }
 
 function getIdxDefaultParams($responseParms)
@@ -12078,6 +12168,61 @@ if (!function_exists('flex_idx_generate_schema_breadcrumb_list')) {
 
         echo '<script type="application/ld+json">' . json_encode($schema_breadcrumb_list) . '</script>';
 
+        // Evita que los shortcodes de busqueda impriman un segundo BreadcrumbList.
+        $GLOBALS['idxboost_breadcrumb_schema_printed'] = true;
+
+    }
+}
+
+if (!function_exists('idxboost_schema_breadcrumb_list')) {
+    /**
+     * BreadcrumbList de la pagina actual, igual al breadcrumb visible: Home > {titulo de la pagina}.
+     * Devuelve null si ya se imprimio uno en esta carga de pagina.
+     */
+    function idxboost_schema_breadcrumb_list()
+    {
+        global $wp;
+
+        if (!empty($GLOBALS['idxboost_breadcrumb_schema_printed'])) {
+            return null;
+        }
+
+        $page_id = get_queried_object_id();
+        $page_title = $page_id ? wp_strip_all_tags(get_the_title($page_id)) : '';
+        $page_url = $page_id ? get_permalink($page_id) : '';
+        if (empty($page_url)) {
+            $page_url = home_url(user_trailingslashit(isset($wp->request) ? $wp->request : ''));
+        }
+        if ($page_title === '') {
+            $page_title = wp_strip_all_tags(wp_get_document_title());
+        }
+
+        $items = array(
+            array(
+                '@type' => 'ListItem',
+                'position' => 1,
+                'name' => __('Home', IDXBOOST_DOMAIN_THEME_LANG),
+                'item' => home_url('/'),
+            ),
+        );
+
+        // En la portada el breadcrumb es solo "Home".
+        if (!is_front_page() && $page_title !== '') {
+            $items[] = array(
+                '@type' => 'ListItem',
+                'position' => 2,
+                'name' => $page_title,
+                'item' => $page_url,
+            );
+        }
+
+        $GLOBALS['idxboost_breadcrumb_schema_printed'] = true;
+
+        return array(
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => $items,
+        );
     }
 }
 
