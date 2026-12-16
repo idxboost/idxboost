@@ -278,7 +278,7 @@ if ($disclaimer_checked == "1") {
                 <?php } ?>
 
                 <p>The Registrant acknowledges each other RLS Broker’s ownership of, and the validity of their
-                    respective copyright in, the Exlusive Listings that are transmitted over the RLS. The information is
+                    respective copyright in, the Exclusive Listings that are transmitted over the RLS. The information is
                     being provided by REBNY Listing Service, Inc. Information deemed reliable but not guaranteed.
                     Information is provided for consumers’ personal, non-commercial use, and may not be used for any
                     purpose other than the identification of potential properties for purchase. This information is not
@@ -1029,7 +1029,7 @@ if ($disclaimer_checked == "1") {
                                             {{/if}}
                                             {{#if lot_size}}
                                             <li>
-                                                <span class="ib-plist-st"><?php echo __('Aprox. Lot Size', IDXBOOST_DOMAIN_THEME_LANG); ?></span>
+                                                <span class="ib-plist-st"><?php echo __('Approx. Lot Size', IDXBOOST_DOMAIN_THEME_LANG); ?></span>
                                                 <span class="ib-plist-pt">{{lot_size}}</span>
                                             </li>
                                             {{/if}}
@@ -1700,7 +1700,7 @@ if ($disclaimer_checked == "1") {
                             <div class="ib-pending-contigent">
                                 <input type="checkbox" id="pendingContigentMobile" value="1"
                                        class="ib-icheck" <?php if (isset($c_search_settings['hide_pending_content_options']) && (1 == $c_search_settings['hide_pending_content_options'])): ?> checked <?php endif; ?>>
-                                <label for="pendingContigentMobile"><?php echo __('Hide Pending / Continget', IDXBOOST_DOMAIN_THEME_LANG); ?></label>
+                                <label for="pendingContigentMobile"><?php echo __('Hide Pending / Contingent', IDXBOOST_DOMAIN_THEME_LANG); ?></label>
                             </div>
                         <?php endif; ?>
                     </div>

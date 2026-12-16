@@ -839,7 +839,7 @@ $idx_contact_phone = isset($flex_idx_info['agent']['agent_contact_phone_number']
                                        {{/if}}
                                        {{#if lot_size}}
                                        <li>
-                                          <span class="ib-plist-st"><?php echo __("Aprox. Lot Size", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
+                                          <span class="ib-plist-st"><?php echo __("Approx. Lot Size", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
                                           <span class="ib-plist-pt">{{lot_size}}</span>
                                        </li>
                                        {{/if}}
@@ -1390,7 +1390,7 @@ $idx_contact_phone = isset($flex_idx_info['agent']['agent_contact_phone_number']
             <!--
             <div class="ib-pending-contigent">
               <input type="checkbox" id="pendingContigentMobile" value="1" class="ib-icheck">
-              <label for="pendingContigentMobile"><?php echo __('Hide Pending / Continget', IDXBOOST_DOMAIN_THEME_LANG); ?></label>
+              <label for="pendingContigentMobile"><?php echo __('Hide Pending / Contingent', IDXBOOST_DOMAIN_THEME_LANG); ?></label>
             </div>
             -->
 

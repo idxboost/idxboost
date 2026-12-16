@@ -43,7 +43,7 @@ msgid "Has button ?"
 msgstr "Tiene el botón?"
 
 #: inc/helpers_fn.php:399
-msgid "Firts Button"
+msgid "First Button"
 msgstr "Primer botón"
 
 #: inc/helpers_fn.php:403
@@ -51,7 +51,7 @@ msgid "Second Button"
 msgstr "Segundo botón"
 
 #: inc/helpers_fn.php:408
-msgid "Firts link Button"
+msgid "First link Button"
 msgstr "Primer botón de enlace"
 
 #: inc/helpers_fn.php:412
@@ -612,7 +612,7 @@ msgstr "Nueva contraseña"
 
 #: inc/helpers_fn.php:6241
 msgid "invalid email address"
-msgstr "dirección de email invalido"
+msgstr "dirección de email inválido"
 
 #: inc/helpers_fn.php:6242
 msgid "Please fill the fields"
@@ -1549,7 +1549,7 @@ msgstr "Muelle de botes"
 #: inc/helpers_fn.php:6396 views/shortcode/flex_idx_filter.php:565
 #: views/shortcode/flex_idx_filter.php:649
 msgid "Short Sales"
-msgstr "Venta Rapidas"
+msgstr "Ventas rápidas"
 
 #: inc/helpers_fn.php:6397 views/shortcode/flex_idx_filter.php:567
 #: views/shortcode/flex_idx_filter.php:651
@@ -1779,7 +1779,7 @@ msgstr "Cuartos Apartamentos"
 
 #: inc/helpers_fn.php:6418
 msgid "Bedroom Apartments"
-msgstr "Cuartos  Apartamentos"
+msgstr "Cuartos Apartamentos"
 
 #: inc/helpers_fn.php:6419 views/form/modals.php:968
 #: views/shortcode/flex_idx_building.php:560
@@ -1884,7 +1884,7 @@ msgstr "Eliminado!"
 
 #: inc/helpers_fn.php:6427
 msgid "Delete"
-msgstr "Borarr"
+msgstr "Borrar"
 
 #: inc/helpers_fn.php:6428
 msgid "Yes, delete it!"
@@ -2024,7 +2024,7 @@ msgstr "Por favor, introduzca su número de teléfono."
 
 #: inc/helpers_fn.php:6463
 msgid "Please enter a valid email address."
-msgstr "Dirección de email invalido."
+msgstr "Dirección de email inválido."
 
 #: inc/helpers_fn.php:6464 inc/helpers_fn.php:8311 views/form/modals.php:788
 #: views/form/modals.php:789
@@ -2379,7 +2379,7 @@ msgstr ""
 
 #: views/form/modals.php:135
 msgid "Save your favorite listings"
-msgstr "Guarda tus búsquedas  favoritas"
+msgstr "Guarda tus búsquedas favoritas"
 
 #: views/form/modals.php:136
 msgid ""
@@ -2613,7 +2613,7 @@ msgstr "Estoy Pre-Aprobado"
 
 #: views/form/modals.php:328 views/form/modals.php:2919
 msgid "Not pre-approved yet"
-msgstr "No pre-aprovado todavía"
+msgstr "No preaprobado todavía"
 
 #: views/form/modals.php:332 views/form/modals.php:2923
 msgid "I prefer to buy with cash"
@@ -2625,7 +2625,7 @@ msgstr "¿Necesitas también vender tu propiedad?"
 
 #: views/form/modals.php:349 views/form/modals.php:2943
 msgid "Looking to sell too"
-msgstr "Buscando vender tambíen"
+msgstr "Buscando vender también"
 
 #: views/form/modals.php:353 views/form/modals.php:2947
 msgid "Not looking to sell"
@@ -2684,7 +2684,7 @@ msgstr "¿Olvidaste tu contraseña?"
 #: views/form/modals.php:454 views/form/modals.php:471
 #: views/form/modals.php:525
 msgid "Reset now"
-msgstr "Resetear  ahora"
+msgstr "Resetear ahora"
 
 #: views/form/modals.php:499 views/form/modals.php:2978
 msgid "In agreement with our"
@@ -2914,7 +2914,7 @@ msgstr "Enviar a un amigo"
 
 #: views/form/modals.php:853 views/form/modals.php:976
 #: views/shortcode/flex_idx_search_filter_slider.php:359
-msgid "Recomend this to a friend, just enter their email below"
+msgid "Recommend this to a friend, just enter their email below"
 msgstr "Recomiéndalo a un amigo, solo ingrese su email debajo"
 
 #: views/form/modals.php:912 views/shortcode/flex_idx_commercial_search.php:301
@@ -3277,10 +3277,6 @@ msgstr "La información ha sido actualizada!"
 msgid "Search Saved"
 msgstr "Búsqueda guardada"
 
-#: views/form/modals.php:1173
-msgid "Your search has been saved successfuly."
-msgstr "Su búsqueda se ha guardado con éxito."
-
 #: views/form/modals.php:1194
 msgid "Subscribe Alert"
 msgstr "Alerta de suscripción"
@@ -3370,7 +3366,7 @@ msgid "SUBSCRIBE ALERT"
 msgstr "ACTIVAR ALERTA"
 
 #: views/notification/SwitchEmailFrequency.php:93
-msgid "Hooray! You have resubscribied. Thanks for staying with us."
+msgid "Hooray! You have resubscribed. Thanks for staying with us."
 msgstr ""
 "¡Hurra! Usted ha vuelto a suscribir. Gracias por quedarte con nosotros."
 
@@ -3384,7 +3380,7 @@ msgstr "Diariamente (cada mañana)"
 
 #: views/notification/SwitchEmailFrequency.php:142
 msgid "Update Search"
-msgstr "Actualizar b؜úsqueda"
+msgstr "Actualizar búsqueda"
 
 #: views/notification/SwitchEmailFrequency.php:156
 msgid "Your alert "
@@ -3614,7 +3610,7 @@ msgstr "Modelos"
 #: views/shortcode/flex_idx_building.php:678
 #: views/shortcode/flex_idx_sub_area.php:431
 msgid "Line"
-msgstr "Linea"
+msgstr "Línea"
 
 #: views/shortcode/flex_idx_building.php:683
 #: views/shortcode/flex_idx_sub_area.php:436
@@ -4976,7 +4972,7 @@ msgstr "Características de la propiedad"
 #: views/shortcode/flex_idx_search_filter.php:826
 #: views/shortcode/flex_idx_search_filter_slider.php:824
 #: views/shortcode/idxboost_modals_filter.php:840
-msgid "Aprox. Lot Size"
+msgid "Approx. Lot Size"
 msgstr "Tamaño aproximado del lote"
 
 #: views/shortcode/flex_idx_commercial_search.php:776
@@ -5256,7 +5252,7 @@ msgstr "Descripción de alcantarillado"
 #: views/shortcode/flex_idx_search_filter_slider.php:999
 #: views/shortcode/idxboost_modals_filter.php:1017
 msgid "Short Sale"
-msgstr "Venta Rapidas"
+msgstr "Ventas rápidas"
 
 #: views/shortcode/flex_idx_commercial_search.php:957
 #: views/shortcode/flex_idx_property_detail.php:1217
@@ -5374,7 +5370,7 @@ msgstr "Fuente de agua"
 #: views/shortcode/flex_idx_search_results.php:342
 #: views/shortcode/idxboost_modals_filter.php:416
 msgid "Features"
-msgstr "Caracteristicas"
+msgstr "Características"
 
 #: views/shortcode/flex_idx_commercial_search.php:1023
 #: views/shortcode/flex_idx_property_detail.php:1281
@@ -5659,7 +5655,7 @@ msgstr "Máximo"
 #: views/shortcode/flex_idx_search_commercial_filter_bar.php:96
 #: views/shortcode/flex_idx_search_filter_bar.php:133
 #: views/shortcode/flex_idx_search_filter_bar.php:298
-msgid "Hide Pending / Continget"
+msgid "Hide Pending / Contingent"
 msgstr "Ocultar Pendiente/Contingente"
 
 #: views/shortcode/flex_idx_commercial_search.php:1345
@@ -5924,7 +5920,7 @@ msgstr "Montañas"
 #: views/shortcode/flex_idx_filter_minimal.php:337
 #: views/shortcode/flex_idx_search_results.php:312
 msgid "Parking spaces"
-msgstr "Estaciomanientos"
+msgstr "Estacionamientos"
 
 #: views/shortcode/flex_idx_filter.php:496
 #: views/shortcode/flex_idx_filter_agent_office.php:388
@@ -6351,7 +6347,7 @@ msgstr "Importe del impuesto"
 #: views/shortcode/flex_idx_search_filter_slider.php:1071
 #: views/shortcode/idxboost_modals_filter.php:1089
 msgid "Window Features"
-msgstr "Caracteristicas"
+msgstr "Características"
 
 #: views/shortcode/flex_idx_property_detail.php:1305
 #: views/shortcode/flex_idx_property_modal_detail.php:564
@@ -6704,11 +6700,11 @@ msgstr "Superficie del terreno"
 
 #: views/shortcode/flex_idx_search.php:1474
 msgid "Select min land size"
-msgstr "Tamaño area min"
+msgstr "Tamaño área min"
 
 #: views/shortcode/flex_idx_search.php:1480
 msgid "Select max land size"
-msgstr "Tamaño area max"
+msgstr "Tamaño área max"
 
 #: views/shortcode/flex_idx_search.php:1494
 #: views/shortcode/flex_idx_search_filter.php:1495
@@ -6866,12 +6862,12 @@ msgstr "Ingrese precio max. renta"
 #: views/shortcode/flex_idx_search_filter_bar.php:205
 #: views/shortcode/flex_idx_search_filter_bar.php:427
 msgid "Enter a min living size"
-msgstr "Ingrese area min"
+msgstr "Ingrese área min"
 
 #: views/shortcode/flex_idx_search_filter_bar.php:208
 #: views/shortcode/flex_idx_search_filter_bar.php:430
 msgid "Enter a max living size"
-msgstr "Ingrese area max"
+msgstr "Ingrese área max"
 
 #: views/shortcode/flex_idx_search_filter_bar.php:233
 #: views/shortcode/flex_idx_search_filter_bar.php:445
@@ -6905,11 +6901,11 @@ msgstr "Ingrese precio max. renta"
 
 #: views/shortcode/flex_idx_search_filter_bar.php:479
 msgid "Enter a min Land Size"
-msgstr "Tamaño del area min"
+msgstr "Tamaño del área min"
 
 #: views/shortcode/flex_idx_search_filter_bar.php:482
 msgid "Enter a max Land Size"
-msgstr "Tamaño del area max"
+msgstr "Tamaño del área max"
 
 #: views/shortcode/flex_idx_search_filter_slider.php:381
 #: views/shortcode/flex_idx_search_filter_slider.php:382
@@ -7040,11 +7036,11 @@ msgstr "Disponibilidad"
 
 #: views/shortcode/idx_building_template_pre_construction.php:300
 msgid "Gallery"
-msgstr "Galeria"
+msgstr "Galería"
 
 #: views/shortcode/idx_building_template_pre_construction.php:342
 msgid "Photo Gallery"
-msgstr "Foto Galeria"
+msgstr "Foto Galería"
 
 #: views/shortcode/idx_building_template_pre_construction.php:384
 msgid ""
@@ -7373,7 +7369,7 @@ msgstr "“Nosotros”, “nosotros” o “nuestro”"
 #: views/shortcode/idxboost-terms-of-service.php:36
 msgid ""
 "Your access to and use of the Service is conditioned on your acceptance of "
-"and compliance with these Terms.These Terms apply to all visitors, users and "
+"and compliance with these Terms. These Terms apply to all visitors, users and "
 "others who access or use the Service."
 msgstr ""
 "Su acceso y uso del Servicio está condicionado a su aceptación y "
@@ -7514,7 +7510,7 @@ msgstr ""
 msgid ""
 "website, which appear as a result of MLS/IDX listings or via any third "
 "party, Any IDX or MLS LISTING IMAGE legal matters should be dealt with the "
-"third party that placed such image or content on the IDX od MLS system.As "
+"third party that placed such image or content on the IDX or MLS system. As "
 "such, Anyone that is looking for legal compensation shall indemnify and hold"
 msgstr ""
 "sitio web, que aparecen como resultado de listados MLS/IDX o a través de "
@@ -8191,11 +8187,11 @@ msgstr "Iniciar sesión"
 
 #: views/shortcode/idxboost_filter_boost.php:66
 msgid "Highest Lot Size"
-msgstr "Lote mas grande"
+msgstr "Lote más grande"
 
 #: views/shortcode/idxboost_filter_boost.php:67
 msgid "Lowest Lot Size"
-msgstr "Lote mas pequeño"
+msgstr "Lote más pequeño"
 
 #: views/shortcode/idxboost_filter_group_page.php:32
 #: views/shortcode/page_single_property_collection.php:16
@@ -8234,7 +8230,7 @@ msgstr "Max baños"
 
 #: views/shortcode/idxboost_modals_filter.php:392
 msgid "Min Year"
-msgstr "Año minimo"
+msgstr "Año mínimo"
 
 #: views/shortcode/idxboost_modals_filter.php:397
 msgid "Max Year"

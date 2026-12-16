@@ -19,7 +19,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-0eM8Hk4K.js",
+    "file": "assets/index-BN6Xpf5E.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -38,7 +38,7 @@
     ]
   },
   "src/modules/collections/components/Map/index.tsx": {
-    "file": "assets/index-Be8nefFe.js",
+    "file": "assets/index-BZsFDiSb.js",
     "name": "index",
     "src": "src/modules/collections/components/Map/index.tsx",
     "isDynamicEntry": true,
@@ -50,7 +50,7 @@
     ]
   },
   "src/modules/collections/components/Modals/ContactModal/index.tsx": {
-    "file": "assets/index-DhJoaoqb.js",
+    "file": "assets/index-DrEUte5G.js",
     "name": "index",
     "src": "src/modules/collections/components/Modals/ContactModal/index.tsx",
     "isDynamicEntry": true,
@@ -62,7 +62,7 @@
     ]
   },
   "src/modules/collections/components/Modals/SchedulerModal/index.tsx": {
-    "file": "assets/index-Cq-JsPAb.js",
+    "file": "assets/index-B-bPNXeO.js",
     "name": "index",
     "src": "src/modules/collections/components/Modals/SchedulerModal/index.tsx",
     "isDynamicEntry": true,

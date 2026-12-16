@@ -86,7 +86,7 @@
       <div class="body_md">
         <div class="confirm-message alt-ss">
           <h3 class="alt-ss-title"><?php echo __('SUBSCRIBE ALERT', IDXBOOST_DOMAIN_THEME_LANG); ?></h3>
-          <p><?php echo __('Hooray! You have resubscribied. Thanks for staying with us.', IDXBOOST_DOMAIN_THEME_LANG); ?></p>
+          <p><?php echo __('Hooray! You have resubscribed. Thanks for staying with us.', IDXBOOST_DOMAIN_THEME_LANG); ?></p>
           <a href="<?php echo home_url('/'); ?>" class="btn-link"><?php echo __('Continue searching for homes', IDXBOOST_DOMAIN_THEME_LANG); ?></a>
         </div>
       </div>

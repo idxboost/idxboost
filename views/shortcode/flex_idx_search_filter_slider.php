@@ -438,7 +438,7 @@ if ($disclaimer_checked == "1") {
       <div class="ms-wrapper-modal">
         <div class="ms-modal-header">
           <span class="ms-title"><?php echo __("Email to a Friend", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
-          <p><?php echo __("Recomend this to a friend, just enter their email below", IDXBOOST_DOMAIN_THEME_LANG); ?>.</p>
+          <p><?php echo __("Recommend this to a friend, just enter their email below", IDXBOOST_DOMAIN_THEME_LANG); ?>.</p>
         </div>
         <div class="ms-modal-body">
           <form method="post" class="ib-property-share-friend-f iboost-secured-recaptcha-form">
@@ -1046,7 +1046,7 @@ if ($disclaimer_checked == "1") {
                                             {{/if}}
                                             {{#if lot_size}}
                                             <li>
-                                                <span class="ib-plist-st"><?php echo __("Aprox. Lot Size", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
+                                                <span class="ib-plist-st"><?php echo __("Approx. Lot Size", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
                                                 <span class="ib-plist-pt">{{lot_size}}</span>
                                             </li>
                                             {{/if}}

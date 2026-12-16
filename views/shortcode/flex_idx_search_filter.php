@@ -224,7 +224,7 @@ if ($disclaimer_checked == "1") {
                         <?php } ?>
 
                         <p>The Registrant acknowledges each other RLS Broker’s ownership of, and the validity of their
-                            respective copyright in, the Exlusive Listings that are transmitted over the RLS. The
+                            respective copyright in, the Exclusive Listings that are transmitted over the RLS. The
                             information is being provided by REBNY Listing Service, Inc. Information deemed reliable but
                             not guaranteed. Information is provided for consumers’ personal, non-commercial use, and may
                             not be used for any purpose other than the identification of potential properties for
@@ -1035,7 +1035,7 @@ if ($disclaimer_checked == "1") {
                                             {{/if}}
                                             {{#if lot_size}}
                                             <li>
-                                                <span class="ib-plist-st"><?php echo __("Aprox. Lot Size", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
+                                                <span class="ib-plist-st"><?php echo __("Approx. Lot Size", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
                                                 <span class="ib-plist-pt">{{lot_size}}</span>
                                             </li>
                                             {{/if}}

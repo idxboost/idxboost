@@ -42,7 +42,7 @@ msgid "Has button ?"
 msgstr "A bouton?"
 
 #: inc/helpers_fn.php:359
-msgid "Firts Button"
+msgid "First Button"
 msgstr "Premier bouton"
 
 #: inc/helpers_fn.php:363
@@ -50,7 +50,7 @@ msgid "Second Button"
 msgstr "Deuxième bouton"
 
 #: inc/helpers_fn.php:368
-msgid "Firts link Button"
+msgid "First link Button"
 msgstr "Bouton Premier lien"
 
 #: inc/helpers_fn.php:372
@@ -2163,10 +2163,6 @@ msgstr ""
 "On dirait que vous avez déjà un compte avec nous.. Essayez de vous connecter "
 "ou de réinitialiser votre mot de passe."
 
-#: views/form/modals.php:188
-msgid "Continue with email"
-msgstr "Continuer avec email"
-
 #: views/form/modals.php:193
 msgid "Enter name and password"
 msgstr "Entrez le nom et le mot de passe"
@@ -2731,7 +2727,7 @@ msgstr "Envoyer à un ami"
 
 #: views/form/modals.php:750 views/form/modals.php:873
 #: views/shortcode/flex_idx_search_filter_slider.php:346
-msgid "Recomend this to a friend, just enter their email below"
+msgid "Recommend this to a friend, just enter their email below"
 msgstr "Recommandez ceci à un ami, entrez simplement son email ci-dessous"
 
 #: views/form/modals.php:809 views/shortcode/flex_idx_commercial_search.php:335
@@ -2928,7 +2924,7 @@ msgstr ""
 
 #: views/form/modals.php:962 views/shortcode/idxboost_modals_filter.php:23
 msgid "Mortgage calculator"
-msgstr "Calculer votre emprunt immobiler"
+msgstr "Calculer votre emprunt immobilier"
 
 #: views/form/modals.php:967 views/shortcode/flex_idx_commercial_search.php:265
 #: views/shortcode/flex_idx_commercial_search.php:267
@@ -3104,10 +3100,6 @@ msgstr "L'information a été mise à jour!"
 msgid "Search Saved"
 msgstr "Recherche sauvegardée"
 
-#: views/form/modals.php:1074
-msgid "Your search has been saved successfuly."
-msgstr "Votre recherche a été enregistrée avec succès."
-
 #: views/form/modals.php:1095
 #, fuzzy
 #| msgid "Resubscribe"
@@ -3204,12 +3196,12 @@ msgid "SUBSCRIBE ALERT"
 msgstr "Souscrire à une alerte"
 
 #: views/notification/SwitchEmailFrequency.php:93
-msgid "Hooray! You have resubscribied. Thanks for staying with us."
+msgid "Hooray! You have resubscribed. Thanks for staying with us."
 msgstr "Hourra! Vous êtes abonné Merci de rester avec nous."
 
 #: views/notification/SwitchEmailFrequency.php:105
 msgid "EDIT ALERT"
-msgstr "EDITER UNE ALERTE"
+msgstr "ÉDITER UNE ALERTE"
 
 #: views/notification/SwitchEmailFrequency.php:122
 msgid "Daily (each morning)"
@@ -3327,7 +3319,7 @@ msgstr "Retour aux résultats"
 #: views/shortcode/idx_building_template_pre_construction.php:181
 #: views/shortcode/idx_off_market_listing_detail.php:240
 msgid "Call me"
-msgstr "Appellez-moi"
+msgstr "Appelez-moi"
 
 #: views/shortcode/flex_idx_building.php:270
 #: views/shortcode/flex_idx_property_detail.php:296
@@ -3507,7 +3499,7 @@ msgstr "Télécharger"
 #: views/shortcode/idx_building_template_pre_construction.php:583
 #: views/shortcode/idxboost_modals_filter.php:1117
 msgid "Call to"
-msgstr "Appellez-moi"
+msgstr "Appelez-moi"
 
 #: views/shortcode/flex_idx_building.php:806
 #: views/shortcode/flex_idx_building.php:929
@@ -4837,7 +4829,7 @@ msgstr "Description: Bord de l'eau"
 #, fuzzy
 #| msgid "Property Status"
 msgid "Property Features"
-msgstr "Etat de la propriété"
+msgstr "État de la propriété"
 
 #: views/shortcode/flex_idx_commercial_search.php:774
 #: views/shortcode/flex_idx_property_detail.php:906
@@ -4848,7 +4840,7 @@ msgstr "Etat de la propriété"
 #: views/shortcode/idxboost_modals_filter.php:763
 #, fuzzy
 #| msgid "Approx Lot Size"
-msgid "Aprox. Lot Size"
+msgid "Approx. Lot Size"
 msgstr "La taille du lot"
 
 #: views/shortcode/flex_idx_commercial_search.php:780
@@ -5595,7 +5587,7 @@ msgstr "Unités / Chambres"
 #: views/shortcode/flex_idx_search_commercial_filter_bar.php:325
 #: views/shortcode/flex_idx_search_commercial_filter_bar.php:493
 msgid "Property Status"
-msgstr "Etat de la propriété"
+msgstr "État de la propriété"
 
 #: views/shortcode/flex_idx_commercial_search.php:1512
 #: views/shortcode/flex_idx_commercial_search_filter_bar.php:377
@@ -5741,7 +5733,7 @@ msgstr "Vous n'avez pas de propriétés favorites"
 #: views/shortcode/flex_idx_search_results.php:72
 #: views/shortcode/off_market_listing_collection.php:59
 msgid "Call us"
-msgstr "Appellez-moi"
+msgstr "Appelez-moi"
 
 #: views/shortcode/flex_idx_filter.php:199
 #: views/shortcode/flex_idx_filter.php:204
@@ -6329,7 +6321,7 @@ msgstr "Type de vente"
 #: views/shortcode/flex_idx_property_modal_detail.php:240
 #: views/shortcode/idx_off_market_listing_detail.php:398
 msgid "Price / Sq.Ft."
-msgstr "Prix  / Sq.Ft."
+msgstr "Prix / Sq.Ft."
 
 #: views/shortcode/flex_idx_property_modal_detail.php:254
 #: views/shortcode/idx_off_market_listing_detail.php:406
@@ -6688,7 +6680,7 @@ msgstr "Ville"
 
 #: views/shortcode/flex_idx_search_commercial_filter.php:193
 msgid "Mortgage Calculator"
-msgstr "Calculer votre emprunt immobiler"
+msgstr "Calculer votre emprunt immobilier"
 
 #: views/shortcode/flex_idx_search_commercial_filter.php:208
 #: views/shortcode/flex_idx_search_commercial_filter.php:210
@@ -7507,7 +7499,7 @@ msgstr "Prénom*"
 #: views/shortcode/idxboost_sellers_form.php:97
 #: views/shortcode/idxboost_sellers_form.php:98
 msgid "Phone*"
-msgstr "Telephone*"
+msgstr "Téléphone*"
 
 #: views/shortcode/idxboost_buyers_form.php:133
 #: views/shortcode/idxboost_rentals_form.php:140
@@ -7773,7 +7765,7 @@ msgstr "Recherche de propriété"
 
 #: views/shortcode/page_single_property_collection.php:94
 msgid "Call Us"
-msgstr "Appellez-moi"
+msgstr "Appelez-moi"
 
 #: views/shortcode/page_single_property_collection.php:254
 #, fuzzy
@@ -7821,7 +7813,7 @@ msgstr "Entrer le mot de passe"
 #, fuzzy
 #| msgid "Phone*"
 msgid "Phone *"
-msgstr "Telephone*"
+msgstr "Téléphone*"
 
 #: views/shortcode/page_single_property_collection.php:402
 #, fuzzy
@@ -7857,7 +7849,7 @@ msgstr ""
 #, fuzzy
 #| msgid "Call us"
 msgid "Call us now"
-msgstr "Appellez-moi"
+msgstr "Appelez-moi"
 
 #: views/shortcode/page_single_property_collection.php:477
 msgid "Fill the form below and we'll contact <br> you back promptly"

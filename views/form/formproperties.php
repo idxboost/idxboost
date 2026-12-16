@@ -99,7 +99,7 @@
             </div>
             <ul class="action-list">
               <li><a role="button" data-price="$48,000,000" class="show-modal ico-calculator" title="Mortgage calculator" data-modal="modal_calculator" rel="nofollow" id="calculator-mortgage">mortgage calculator</a></li>
-              <li><a role="button" class="show-modal ico-envelope" title="Email to a firend" data-modal="modal_email_to_friend" rel="nofollow" id="email-friend">email to a friend</a></li>
+              <li><a role="button" class="show-modal ico-envelope" title="Email to a friend" data-modal="modal_email_to_friend" rel="nofollow" id="email-friend">email to a friend</a></li>
               <li><a role="button" class="ico-printer" title="Print" rel="nofollow" id="print-btn">print</a></li>
             </ul>
           </div>
@@ -126,7 +126,7 @@
               <li><span>Style</span><span>WF/Pool/Ocean Access</span></li>
               <li> <span>Waterfront</span><span>Yes</span></li>
               <li><span>Furnished</span><span>No</span></li>
-              <li><span>Flooring Type</span><span>Marble Floors,Other Floors,Wood Floors</span></li>
+              <li><span>Flooring Type</span><span>Marble Floors, Other Floors, Wood Floors</span></li>
               <li><span>Date Listed</span><span>11/09/2016</span></li>
               <li><span>HOA Fees</span><span> N/A</span></li>
               <li><span>Cooling Type</span><span>Central</span></li>

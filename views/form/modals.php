@@ -891,7 +891,7 @@ if ($disclaimer_checked == "1") {
         </div>
         <div class="body_md">
           <p>
-            <?php echo __("Recomend this to a friend, just enter their email below", IDXBOOST_DOMAIN_THEME_LANG); ?>
+            <?php echo __("Recommend this to a friend, just enter their email below", IDXBOOST_DOMAIN_THEME_LANG); ?>
           </p>
           <div class="form_content">
             <form id="form-email-friend" class="iboost-secured-recaptcha-form" method="post">
@@ -1017,7 +1017,7 @@ if ($disclaimer_checked == "1") {
         </div>
         <div class="ms-modal-body">
           <div class="ms-paragraph">
-            <p><?php echo __("Recomend this to a friend, just enter their email below", IDXBOOST_DOMAIN_THEME_LANG); ?>.</p>
+            <p><?php echo __("Recommend this to a friend, just enter their email below", IDXBOOST_DOMAIN_THEME_LANG); ?>.</p>
           </div>
 
           <div class="ib-property-share-friend-f msx">
@@ -1239,7 +1239,7 @@ if ($disclaimer_checked == "1") {
           <div class="confirm-message">
             <span class="confirmation-icon"></span>
             <span class="ms-confirmation-title"><?php echo __("Search Saved", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
-            <p><?php echo __("Your search has been saved successfuly.", IDXBOOST_DOMAIN_THEME_LANG); ?></p>
+            <p><?php echo __("Your search has been saved successfully.", IDXBOOST_DOMAIN_THEME_LANG); ?></p>
           </div>
         </div>
       </div>

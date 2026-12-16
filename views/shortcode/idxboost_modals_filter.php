@@ -910,7 +910,7 @@
                                         {{/if}}
                                         {{#if lot_size}}
                                         <li>
-                                          <span class="ib-plist-st"><?php echo __('Aprox. Lot Size', IDXBOOST_DOMAIN_THEME_LANG); ?></span>
+                                          <span class="ib-plist-st"><?php echo __('Approx. Lot Size', IDXBOOST_DOMAIN_THEME_LANG); ?></span>
                                           <span class="ib-plist-pt">{{lot_size}}</span>
                                         </li>
                                         {{/if}}

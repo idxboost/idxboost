@@ -39,7 +39,7 @@ msgid "Has button ?"
 msgstr "Tem botão?"
 
 #: inc/helpers_fn.php:397
-msgid "Firts Button"
+msgid "First Button"
 msgstr "Primeiro botão"
 
 #: inc/helpers_fn.php:401
@@ -47,7 +47,7 @@ msgid "Second Button"
 msgstr "Segundo botão"
 
 #: inc/helpers_fn.php:406
-msgid "Firts link Button"
+msgid "First link Button"
 msgstr "Primeiro botão de link"
 
 #: inc/helpers_fn.php:410
@@ -578,7 +578,7 @@ msgstr "Digite sua nova senha"
 
 #: inc/helpers_fn.php:6131
 msgid "invalid email address"
-msgstr "endereço de email invalido"
+msgstr "endereço de email inválido"
 
 #: inc/helpers_fn.php:6132
 msgid "Please fill the fields"
@@ -1335,7 +1335,7 @@ msgstr "Condomínio fechado"
 #: views/shortcode/flex_idx_filter_agent_office.php:419
 #: views/shortcode/flex_idx_search_results.php:360
 msgid "Tennis Courts"
-msgstr "Quadras de tenis"
+msgstr "Quadras de tênis"
 
 #: inc/helpers_fn.php:6261 views/shortcode/flex_idx_filter.php:421
 msgid "Tennis Court"
@@ -2715,7 +2715,7 @@ msgstr "E-mail para um amigo"
 
 #: views/form/modals.php:768 views/form/modals.php:891
 #: views/shortcode/flex_idx_search_filter_slider.php:355
-msgid "Recomend this to a friend, just enter their email below"
+msgid "Recommend this to a friend, just enter their email below"
 msgstr "Recomende para um amigo, basta digitar o e-mail abaixo"
 
 #: views/form/modals.php:827 views/shortcode/flex_idx_commercial_search.php:318
@@ -3059,10 +3059,6 @@ msgstr "As informações foram atualizadas!"
 msgid "Search Saved"
 msgstr "Pesquisa salva"
 
-#: views/form/modals.php:1092
-msgid "Your search has been saved successfuly."
-msgstr "Sua pesquisa foi salva com sucesso."
-
 #: views/form/modals.php:1113
 msgid "Subscribe Alert"
 msgstr "Alerta de inscrição"
@@ -3152,7 +3148,7 @@ msgid "SUBSCRIBE ALERT"
 msgstr "ALERTA DE INSCRIÇÃO"
 
 #: views/notification/SwitchEmailFrequency.php:93
-msgid "Hooray! You have resubscribied. Thanks for staying with us."
+msgid "Hooray! You have resubscribed. Thanks for staying with us."
 msgstr "Viva! Você se inscreveu novamente. Obrigado por ficar conosco."
 
 #: views/notification/SwitchEmailFrequency.php:105
@@ -3685,7 +3681,7 @@ msgstr "Estatísticas do condomínio"
 #: views/shortcode/flex_idx_building.php:1207
 #: views/shortcode/idxboost_building_collection_v2.php:381
 msgid "Statistics"
-msgstr "Estatisticas"
+msgstr "Estatísticas"
 
 #: views/shortcode/flex_idx_building.php:1213
 #: views/shortcode/idxboost_building_collection_v2.php:388
@@ -4762,8 +4758,8 @@ msgstr "Características da Propriedade"
 #: views/shortcode/flex_idx_search_filter.php:811
 #: views/shortcode/flex_idx_search_filter_slider.php:813
 #: views/shortcode/idxboost_modals_filter.php:795
-msgid "Aprox. Lot Size"
-msgstr "Aprox. Tamanho do loteTamanho vivo"
+msgid "Approx. Lot Size"
+msgstr "Tamanho aprox. do lote"
 
 #: views/shortcode/flex_idx_commercial_search.php:785
 #: views/shortcode/flex_idx_property_detail.php:1035
@@ -5443,8 +5439,8 @@ msgstr "Máxima"
 #: views/shortcode/flex_idx_search_commercial_filter_bar.php:163
 #: views/shortcode/flex_idx_search_filter_bar.php:133
 #: views/shortcode/flex_idx_search_filter_bar.php:305
-msgid "Hide Pending / Continget"
-msgstr "Hide Pending / Continget"
+msgid "Hide Pending / Contingent"
+msgstr "Hide Pending / Contingent"
 
 #: views/shortcode/flex_idx_commercial_search.php:1396
 #: views/shortcode/flex_idx_commercial_search_filter_bar.php:212
@@ -6203,7 +6199,7 @@ msgstr ""
 "Todos os direitos reservados. As informações fornecidas são para uso pessoal e "
 "não comercial dos consumidores e não podem ser usadas para qualquer outro "
 "propósito que não seja identificar propriedades em potencial que os "
-"consumidores possam estar interessados ​​em comprar. Todas as propriedades estão "
+"consumidores possam estar interessados em comprar. Todas as propriedades estão "
 "sujeitas à venda ou remoção prévia. Todas as informações fornecidas são "
 "consideradas confiáveis, mas não são garantidas como precisas e devem ser "
 "verificadas de forma independente. Listagem cortesia de"
@@ -6538,7 +6534,7 @@ msgstr ""
 "Todos os direitos reservados. As informações fornecidas são para uso pessoal e "
 "não comercial dos consumidores e não podem ser usadas para qualquer outro "
 "propósito que não seja identificar propriedades em potencial que os "
-"consumidores possam estar interessados ​​em comprar. Todas as propriedades estão "
+"consumidores possam estar interessados em comprar. Todas as propriedades estão "
 "sujeitas à venda ou remoção prévia. Todas as informações fornecidas são "
 "consideradas confiáveis, mas não são garantidas como precisas e devem ser "
 "verificadas de forma independente."
@@ -6577,7 +6573,7 @@ msgstr ""
 "presente TEXAS Todos os direitos reservados. As informações fornecidas são "
 "para uso pessoal e não comercial dos consumidores e não podem ser usadas para "
 "qualquer outro propósito que não seja identificar propriedades em potencial "
-"que os consumidores possam estar interessados ​​em comprar. Todas as "
+"que os consumidores possam estar interessados em comprar. Todas as "
 "propriedades estão sujeitas à venda ou remoção prévia. Todas as informações "
 "fornecidas são consideradas confiáveis, mas não são garantidas como precisas e "
 "devem ser verificadas de forma independente. Listagem cortesia de"

@@ -965,7 +965,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                             </div>
                             <ul class="action-list">
                                 <!--<li><a data-price="$<?php echo number_format($property['price']); ?>" class="show-modal ico-calculator" role="button" title="Mortgage calculator" data-modal="modal_calculator" rel="nofollow" id="calculator-mortgage"><?php echo __("mortgage", IDXBOOST_DOMAIN_THEME_LANG); ?></a></li>-->
-                                <li><a class="show-modal ico-envelope" role="button" title="Email to a firend"
+                                <li><a class="show-modal ico-envelope" role="button" title="Email to a friend"
                                        data-modal="modal_email_to_friend" rel="nofollow"
                                        id="email-friend"><?php echo __("email to a friend", IDXBOOST_DOMAIN_THEME_LANG); ?></a>
                                 </li>
@@ -977,7 +977,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                     </div>
                     <?php if ($boardId == "43"){ ?>
                         <div class="ms-detail-listing-courtesy">
-                            <p>Listing courtesy of: Rsident Realty. tel: <a href="tel:<?php echo $property["phone_office"];?>"><?php echo $property["phone_office"];?></a> | <?php echo $property["office_name"]; ?></p>
+                            <p>Listing courtesy of: Resident Realty. tel: <a href="tel:<?php echo $property["phone_office"];?>"><?php echo $property["phone_office"];?></a> | <?php echo $property["office_name"]; ?></p>
                         </div>
                     <?php } ?>
                     <div class="main-content">
@@ -1762,7 +1762,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                                         <?php } ?>
                                         <?php if (!empty($property["lot_size"])) { ?>
                                             <li>
-                                                <span class="ib-plist-st"><?php echo __("Aprox. Lot Size", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
+                                                <span class="ib-plist-st"><?php echo __("Approx. Lot Size", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
                                                 <span class="ib-plist-pt"><?php echo number_format($property["lot_size"]); ?></span>
                                             </li>
                                         <?php } ?>
@@ -2113,7 +2113,7 @@ if ("1" == $flex_idx_info["agent"]["force_registration"]): ?>
                                         <?php } ?>
                                         <?php if (!empty($property["lot_size"])) { ?>
                                             <li>
-                                                <span class="ib-plist-st"><?php echo __("Aprox. Lot Size", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
+                                                <span class="ib-plist-st"><?php echo __("Approx. Lot Size", IDXBOOST_DOMAIN_THEME_LANG); ?></span>
                                                 <span class="ib-plist-pt"><?php echo number_format($property["lot_size"]); ?></span>
                                             </li>
                                         <?php } ?>

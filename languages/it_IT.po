@@ -43,7 +43,7 @@ msgid "Has button ?"
 msgstr ""
 
 #: inc/helpers_fn.php:359
-msgid "Firts Button"
+msgid "First Button"
 msgstr ""
 
 #: inc/helpers_fn.php:363
@@ -51,7 +51,7 @@ msgid "Second Button"
 msgstr ""
 
 #: inc/helpers_fn.php:368
-msgid "Firts link Button"
+msgid "First link Button"
 msgstr ""
 
 #: inc/helpers_fn.php:372
@@ -2148,10 +2148,6 @@ msgid ""
 "your password."
 msgstr ""
 
-#: views/form/modals.php:188
-msgid "Continue with email"
-msgstr ""
-
 #: views/form/modals.php:193
 msgid "Enter name and password"
 msgstr ""
@@ -2725,7 +2721,7 @@ msgstr "ad un amico"
 
 #: views/form/modals.php:750 views/form/modals.php:873
 #: views/shortcode/flex_idx_search_filter_slider.php:346
-msgid "Recomend this to a friend, just enter their email below"
+msgid "Recommend this to a friend, just enter their email below"
 msgstr ""
 
 #: views/form/modals.php:809 views/shortcode/flex_idx_commercial_search.php:335
@@ -3088,10 +3084,6 @@ msgstr ""
 msgid "Search Saved"
 msgstr "MAPPA"
 
-#: views/form/modals.php:1074
-msgid "Your search has been saved successfuly."
-msgstr ""
-
 #: views/form/modals.php:1095
 msgid "Subscribe Alert"
 msgstr ""
@@ -3185,7 +3177,7 @@ msgid "SUBSCRIBE ALERT"
 msgstr ""
 
 #: views/notification/SwitchEmailFrequency.php:93
-msgid "Hooray! You have resubscribied. Thanks for staying with us."
+msgid "Hooray! You have resubscribed. Thanks for staying with us."
 msgstr ""
 
 #: views/notification/SwitchEmailFrequency.php:105
@@ -4801,7 +4793,7 @@ msgstr ""
 #: views/shortcode/flex_idx_search_filter.php:763
 #: views/shortcode/flex_idx_search_filter_slider.php:792
 #: views/shortcode/idxboost_modals_filter.php:763
-msgid "Aprox. Lot Size"
+msgid "Approx. Lot Size"
 msgstr ""
 
 #: views/shortcode/flex_idx_commercial_search.php:780
